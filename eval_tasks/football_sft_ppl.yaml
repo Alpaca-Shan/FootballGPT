@@ -1,0 +1,22 @@
+task: football_sft_ppl
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: ./data/reward/eval/dpo_eval_50.jsonl
+test_split: test
+
+output_type: loglikelihood
+doc_to_text: "{{conversations[0].value}}\n"
+doc_to_target: "{{conversations[1].value}}"
+process_results: !function football_ppl_utils.process_results
+
+metric_list:
+  - metric: perplexity
+    aggregation: weighted_perplexity
+    higher_is_better: false
+  - metric: raw_loglikelihood
+    aggregation: mean
+    higher_is_better: true
+  - metric: avg_target_len
+    aggregation: mean
+    higher_is_better: false

@@ -1,0 +1,12 @@
+{
+  "name": "MedicalGPT GPU Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.10-bullseye",
+  "runArgs": ["--gpus", "all"],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  }
+}
